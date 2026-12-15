@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuse Tag</title>
+<meta name="description" content="Hot potato tag for up to 4 players on one keyboard, with gamepads, bots, four maps and 13 powerups.">
+<meta property="og:title" content="Fuse Tag">
+<meta property="og:description" content="Hot potato tag for up to 4 players on one keyboard, with gamepads, bots, four maps and 13 powerups.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<canvas id="game" aria-label="Fuse Tag game"></canvas>
+
+<main id="menu" class="screen">
+  <header>
+    <div><h1>Fuse Tag</h1><p>One of you has the bomb. Tag someone else before it blows. Last one standing wins.</p></div>
+    <button class="mute plain">Sound on</button>
+  </header>
+  <p id="touch">Fuse Tag needs a keyboard or a gamepad, so open it on a computer to play.</p>
+  <section id="players" aria-label="Players"></section>
+  <p class="hint">Press your keys to join and test them. Up jumps, and works again in mid-air or off a wall. Down drops through platforms. Double-tap left or right to dash.<br>Gamepad: press A to join, then LB or RB to switch player. A jumps, B or X dashes, Start begins and pauses.</p>
+  <section id="maps" aria-label="Maps"></section>
+  <p id="blurb" class="hint"></p>
+  <section aria-label="Powerups">
+    <div class="power-head"><h3>Powerups</h3><button id="all-on" class="link">All on</button><button id="all-off" class="link">All off</button>
+      <div class="seg" data-set="rate" role="group" aria-label="How often powerups appear"><button value="few">Few</button><button value="normal">Normal</button><button value="lots">Lots</button></div></div>
+    <div id="powers"></div>
+  </section>
+  <section class="options">
+    <div><span>Fuse</span><div class="seg" data-set="fuse"><button value="15">15 s</button><button value="20">20 s</button><button value="30">30 s</button></div></div>
+    <div><span>Rounds to win</span><div class="seg" data-set="target"><button value="1">1</button><button value="3">3</button><button value="5">5</button></div></div>
+    <div><span>Bots</span><div class="seg" data-set="level"><button value="easy">Easy</button><button value="normal">Normal</button><button value="hard">Hard</button></div></div>
+    <div><span>Camera</span><div class="seg" data-set="camera"><button value="follow">Follow</button><button value="whole">Whole map</button></div></div>
+    <button id="start" class="primary">Start game</button>
+  </section>
+</main>
+
+<div id="pause" class="screen overlay" hidden>
+  <div class="box"><h2>Paused</h2><p id="lost" hidden></p><div class="row"><button id="resume" class="primary">Resume</button><button class="to-menu plain">Menu</button><button class="mute plain">Sound on</button></div></div>
+</div>
+<div id="result" class="screen overlay" hidden>
+  <div class="box"><h2></h2><ul id="standings"></ul><div class="row"><button id="next" class="primary">Next round</button><button class="to-menu plain">Menu</button></div></div>
+</div>
+
+<script src="js/maps.js?v=6"></script>
+<script src="js/sim.js?v=6"></script>
+<script src="js/bots.js?v=6"></script>
+<script src="js/render.js?v=6"></script>
+<script src="js/audio.js?v=6"></script>
+<script src="js/gamepad.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
+</body>
+</html>
